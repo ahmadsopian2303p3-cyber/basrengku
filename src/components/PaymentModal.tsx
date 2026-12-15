@@ -1,10 +1,71 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Order } from '@/lib/types';
 import { useStore } from '@/lib/store';
 import { QrCode, CreditCard, Wallet, Copy, Check, ShieldCheck, X, Sparkles, ArrowRight } from 'lucide-react';
+
+function buildQrisMatrix(seed: string): boolean[][] {
+  const size = 21;
+  const matrix: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
+
+  const placeFinder = (top: number, left: number) => {
+    for (let r = -1; r <= 7; r++) {
+      for (let c = -1; c <= 7; c++) {
+        const rr = top + r;
+        const cc = left + c;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        if (r === -1 || r === 7 || c === -1 || c === 7) {
+          matrix[rr][cc] = false;
+        } else if (r === 0 || r === 6 || c === 0 || c === 6) {
+          matrix[rr][cc] = true;
+        } else if (r >= 2 && r <= 4 && c >= 2 && c <= 4) {
+          matrix[rr][cc] = true;
+        } else {
+          matrix[rr][cc] = false;
+        }
+      }
+    }
+  };
+
+  placeFinder(0, 0);
+  placeFinder(0, size - 7);
+  placeFinder(size - 7, 0);
+
+  for (let i = 8; i <= size - 9; i++) {
+    matrix[6][i] = i % 2 === 0;
+    matrix[i][6] = i % 2 === 0;
+  }
+
+  matrix[size - 8][8] = true;
+
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const inReserved =
+        (r <= 7 && c <= 7) ||
+        (r <= 7 && c >= size - 8) ||
+        (r >= size - 8 && c <= 7) ||
+        r === 6 ||
+        c === 6 ||
+        (r === size - 8 && c === 8);
+
+      if (inReserved) continue;
+
+      hash ^= (r * 31 + c * 17) & 0xff;
+      hash = Math.imul(hash, 16777619);
+      matrix[r][c] = (hash >>> 0) % 2 === 0;
+    }
+  }
+
+  return matrix;
+}
 
 interface PaymentModalProps {
   order: Order;
@@ -20,6 +81,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
   const [selectedBank, setSelectedBank] = useState<'BCA' | 'BRI' | 'BNI' | 'SeaBank'>('BCA');
   const [copied, setCopied] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const qrisMatrix = useMemo(() => buildQrisMatrix(order.id), [order.id]);
 
   const formatRupiah = (num: number) => {
     return new Intl.NumberFormat('id-ID', {
@@ -137,29 +199,59 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
               <p className="text-xs text-gray-600">
                 Scan kode QRIS ini menggunakan <span className="font-bold text-gray-800">GoPay, OVO, ShopeePay, Dana, BCA Mobile</span>, atau aplikasi m-Banking Anda.
               </p>
-              <div className="inline-block p-4 bg-white border-2 border-dashed border-red-300 rounded-2xl shadow-inner">
-                {/* Simulated QR Code visual */}
-                <div className="w-48 h-48 bg-gray-900 rounded-xl p-2 flex flex-col items-center justify-between text-white relative">
-                  <div className="w-full text-[9px] font-mono text-center tracking-widest bg-red-600 rounded py-0.5 font-bold">
-                    QRIS BARENGKU OFFICIAL
+              <div className="inline-block w-60 p-4 bg-white border-2 border-black rounded-2xl shadow-sm text-black">
+                {/* Standard Monochrome QRIS Header */}
+                <div className="flex items-center justify-between border-b border-black pb-2 mb-2.5">
+                  <span className="text-xl font-black tracking-tight text-black leading-none">
+                    QRIS
+                  </span>
+                  <div className="text-[8px] font-bold uppercase tracking-wide text-gray-800 text-right leading-tight">
+                    <div>QR Code Standar</div>
+                    <div>Pembayaran Nasional</div>
                   </div>
-                  {/* Fake QR pattern */}
-                  <div className="grid grid-cols-6 gap-1.5 w-36 h-36 bg-white p-2 rounded-lg">
-                    {Array.from({ length: 36 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`rounded-xs ${
-                          (i * 7 + 3) % 5 === 0 || i === 0 || i === 5 || i === 30 || i === 35
-                            ? 'bg-gray-900'
-                            : (i * 3) % 2 === 0
-                            ? 'bg-red-600'
-                            : 'bg-amber-400'
-                        }`}
-                      ></div>
-                    ))}
-                  </div>
-                  <span className="text-[10px] text-gray-300 font-bold">NMID: ID102948201938</span>
                 </div>
+
+                {/* Merchant Identity */}
+                <div className="mb-2.5">
+                  <p className="text-[11px] font-extrabold tracking-wide text-black uppercase leading-tight">
+                    BARENGKU OFFICIAL
+                  </p>
+                  <p className="text-[10px] font-mono text-gray-700">
+                    NMID: ID102948201938
+                  </p>
+                </div>
+
+                {/* Standard Black & White QR Code */}
+                <div className="bg-white p-2 border border-gray-200 rounded-lg inline-block">
+                  <svg
+                    viewBox="0 0 21 21"
+                    className="w-40 h-40 block"
+                    shapeRendering="crispEdges"
+                    role="img"
+                    aria-label="Kode QRIS Pembayaran"
+                  >
+                    <rect width="21" height="21" fill="#ffffff" />
+                    {qrisMatrix.map((row, r) =>
+                      row.map((isDark, c) =>
+                        isDark ? (
+                          <rect
+                            key={`${r}-${c}`}
+                            x={c}
+                            y={r}
+                            width="1"
+                            height="1"
+                            fill="#000000"
+                          />
+                        ) : null
+                      )
+                    )}
+                  </svg>
+                </div>
+
+                {/* Standard QRIS Footer */}
+                <p className="text-[9px] font-bold tracking-wider text-black uppercase mt-2.5">
+                  SATU QRIS UNTUK SEMUA
+                </p>
               </div>
               <div className="text-xs text-amber-700 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
                 ⚡ Verifikasi pembayaran berlangsung otomatis tanpa perlu unggah bukti transfer.

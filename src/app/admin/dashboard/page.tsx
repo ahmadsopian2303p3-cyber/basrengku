@@ -94,7 +94,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
+
       {/* Top Header Admin Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-red-100 shadow-sm">
         <div className="flex items-center gap-3">
@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
               Dashboard Utama Admin
             </h1>
             <p className="text-xs text-gray-500">
-              Ringkasan Penjualan & Performa Toko Barengku Metro
+              Ringkasan Penjualan & Performa Toko Basrengku Metro
             </p>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
 
       {/* METRICS STATS CARDS GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        
+
         {/* Card 1: Total Pendapatan */}
         <div className="bg-white p-6 rounded-3xl border border-red-100 shadow-lg shadow-red-500/5 space-y-3">
           <div className="flex items-center justify-between">
@@ -206,7 +206,7 @@ export default function AdminDashboardPage() {
 
       {/* RECHARTS SALES CHARTS SECTION */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* Left Area Chart: Grafik Penjualan */}
         <div className="lg:col-span-8 bg-white p-6 rounded-3xl border border-red-100 shadow-xl space-y-4">
           <div className="flex items-center justify-between border-b border-gray-100 pb-4">
@@ -311,15 +311,14 @@ export default function AdminDashboardPage() {
                   <td className="py-3 text-gray-600">{order.city}</td>
                   <td className="py-3 font-extrabold text-red-600">{formatRupiah(order.totalAmount)}</td>
                   <td className="py-3">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                      order.status === 'Selesai'
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${order.status === 'Selesai'
                         ? 'bg-emerald-100 text-emerald-800'
                         : order.status === 'Dikirim'
-                        ? 'bg-blue-100 text-blue-800'
-                        : order.status === 'Diproses'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-red-100 text-red-800'
-                    }`}>
+                          ? 'bg-blue-100 text-blue-800'
+                          : order.status === 'Diproses'
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-red-100 text-red-800'
+                      }`}>
                       {order.status}
                     </span>
                   </td>
