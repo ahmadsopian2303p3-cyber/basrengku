@@ -4,7 +4,51 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Order } from '@/lib/types';
 import { useStore } from '@/lib/store';
-import { QrCode, CreditCard, Wallet, Copy, Check, ShieldCheck, X, Sparkles, ArrowRight } from 'lucide-react';
+import { QrCode, CreditCard, Wallet, Copy, Check, ShieldCheck, X, Sparkles, ArrowRight, ExternalLink, Smartphone } from 'lucide-react';
+
+type EwalletName = 'GoPay' | 'OVO' | 'ShopeePay' | 'Dana';
+
+const EWALLET_OPTIONS: {
+  name: EwalletName;
+  color: string;
+  activeRing: string;
+  url: string;
+  merchantCode: string;
+  instruction: string;
+}[] = [
+  {
+    name: 'GoPay',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    activeRing: 'ring-2 ring-emerald-600 border-emerald-600',
+    url: 'https://gopay.co.id/',
+    merchantCode: '70001',
+    instruction: 'Buka aplikasi Gojek / GoPay, pilih Bayar atau cek notifikasi tagihan yang masuk.',
+  },
+  {
+    name: 'OVO',
+    color: 'bg-purple-50 text-purple-700 border-purple-200',
+    activeRing: 'ring-2 ring-purple-600 border-purple-600',
+    url: 'https://www.ovo.id/',
+    merchantCode: '39358',
+    instruction: 'Buka aplikasi OVO, periksa notifikasi pembayaran di pojok kanan atas, lalu tekan Bayar.',
+  },
+  {
+    name: 'ShopeePay',
+    color: 'bg-orange-50 text-orange-700 border-orange-200',
+    activeRing: 'ring-2 ring-orange-600 border-orange-600',
+    url: 'https://shopeepay.co.id/',
+    merchantCode: '12208',
+    instruction: 'Buka aplikasi Shopee / ShopeePay, lalu konfirmasi tagihan dan masukkan PIN Anda.',
+  },
+  {
+    name: 'Dana',
+    color: 'bg-blue-50 text-blue-700 border-blue-200',
+    activeRing: 'ring-2 ring-blue-600 border-blue-600',
+    url: 'https://www.dana.id/',
+    merchantCode: '8528',
+    instruction: 'Buka aplikasi DANA, pilih menu Bayar / Top Up Kode Virtual, lalu selesaikan transaksi.',
+  },
+];
 
 function buildQrisMatrix(seed: string): boolean[][] {
   const size = 21;
@@ -77,11 +121,24 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
   const updateOrderStatus = useStore((state) => state.updateOrderStatus);
   const showToast = useStore((state) => state.showToast);
 
-  const [activeTab, setActiveTab] = useState<'qris' | 'va' | 'ewallet'>('qris');
+  const getInitialTab = (): 'qris' | 'va' | 'ewallet' => {
+    const method = order.paymentMethod.toLowerCase();
+    if (method.includes('virtual account') || method === 'va') return 'va';
+    if (method.includes('e-wallet') || method.includes('ewallet')) return 'ewallet';
+    return 'qris';
+  };
+
+  const [activeTab, setActiveTab] = useState<'qris' | 'va' | 'ewallet'>(getInitialTab);
   const [selectedBank, setSelectedBank] = useState<'BCA' | 'BRI' | 'BNI' | 'SeaBank'>('BCA');
+  const [selectedEwallet, setSelectedEwallet] = useState<EwalletName>('GoPay');
+  const [ewalletPhone, setEwalletPhone] = useState(order.customerPhone || '');
   const [copied, setCopied] = useState(false);
+  const [copiedEwallet, setCopiedEwallet] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const qrisMatrix = useMemo(() => buildQrisMatrix(order.id), [order.id]);
+
+  const activeEwallet = EWALLET_OPTIONS.find((ew) => ew.name === selectedEwallet) ?? EWALLET_OPTIONS[0];
+  const ewalletPayCode = `${activeEwallet.merchantCode}${ewalletPhone.replace(/\D/g, '') || '081234567890'}`;
 
   const formatRupiah = (num: number) => {
     return new Intl.NumberFormat('id-ID', {
@@ -105,6 +162,13 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyEwalletCode = () => {
+    navigator.clipboard.writeText(ewalletPayCode);
+    setCopiedEwallet(true);
+    showToast(`Kode pembayaran ${selectedEwallet} berhasil disalin!`);
+    setTimeout(() => setCopiedEwallet(false), 2000);
+  };
+
   const handleSimulateSuccessPayment = () => {
     setIsProcessing(true);
     setTimeout(() => {
@@ -118,7 +182,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/80 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-red-500/20 overflow-hidden">
+      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-red-500/20">
         
         {/* Header Midtrans / Xendit simulated bar */}
         <div className="red-gradient-bg px-6 py-4 text-white flex items-center justify-between">
@@ -306,23 +370,89 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
 
           {/* 3. E-WALLET TAB */}
           {activeTab === 'ewallet' && (
-            <div className="space-y-3">
-              <p className="text-xs text-gray-600">Pilih aplikasi E-Wallet favorit Anda:</p>
+            <div className="space-y-4">
+              <p className="text-xs text-gray-600">Pilih aplikasi E-Wallet favorit Anda untuk membuka pembayaran:</p>
               <div className="grid grid-cols-2 gap-3">
-                {[
-                  { name: 'GoPay', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-                  { name: 'OVO', color: 'bg-purple-50 text-purple-700 border-purple-200' },
-                  { name: 'ShopeePay', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-                  { name: 'Dana', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-                ].map((ew) => (
-                  <div
-                    key={ew.name}
-                    className={`p-3 rounded-2xl border ${ew.color} flex items-center justify-between font-bold text-sm cursor-pointer hover:scale-[1.02] transition-transform`}
-                  >
-                    <span>{ew.name}</span>
-                    <span className="text-xs underline">Buka App</span>
+                {EWALLET_OPTIONS.map((ew) => {
+                  const isSelected = selectedEwallet === ew.name;
+                  return (
+                    <button
+                      type="button"
+                      key={ew.name}
+                      onClick={() => {
+                        setSelectedEwallet(ew.name);
+                        setCopiedEwallet(false);
+                        showToast(`Metode ${ew.name} dipilih. Silakan buka aplikasi ${ew.name}.`);
+                      }}
+                      className={`p-3 rounded-2xl border ${ew.color} ${
+                        isSelected ? ew.activeRing : 'hover:scale-[1.02]'
+                      } flex items-center justify-between font-bold text-sm cursor-pointer transition-all text-left`}
+                    >
+                      <span>{ew.name}</span>
+                      <span className="text-xs underline">
+                        {isSelected ? 'Dipilih' : 'Buka App'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Selected E-Wallet Detail Panel */}
+              <div className="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-gray-800">
+                    Pembayaran via {activeEwallet.name}
+                  </span>
+                  <span className="text-emerald-600 font-bold">Status: Menunggu</span>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold text-gray-600 flex items-center gap-1">
+                    <Smartphone className="w-3.5 h-3.5 text-red-600" />
+                    <span>Nomor HP Terdaftar di {activeEwallet.name}</span>
+                  </label>
+                  <input
+                    type="tel"
+                    value={ewalletPhone}
+                    onChange={(e) => setEwalletPhone(e.target.value)}
+                    placeholder="Contoh: 081234567890"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-semibold text-gray-900 focus:ring-2 focus:ring-red-500 focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-300">
+                  <div>
+                    <span className="text-[10px] text-gray-500 block font-medium">
+                      Kode Bayar / VA {activeEwallet.name}
+                    </span>
+                    <span className="font-mono text-sm font-extrabold tracking-wider text-gray-900">
+                      {ewalletPayCode}
+                    </span>
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    onClick={handleCopyEwalletCode}
+                    className="flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700 px-3 py-1.5 rounded-lg bg-red-50"
+                  >
+                    {copiedEwallet ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                    <span>{copiedEwallet ? 'Tersalin' : 'Salin'}</span>
+                  </button>
+                </div>
+
+                <p className="text-[11px] text-gray-500 leading-relaxed">
+                  {activeEwallet.instruction} Nominal: <strong className="text-gray-800">{formatRupiah(order.totalAmount)}</strong>.
+                </p>
+
+                <a
+                  href={activeEwallet.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => showToast(`Membuka ${activeEwallet.name}... Setelah membayar, klik tombol konfirmasi di bawah.`)}
+                  className="w-full py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Buka Aplikasi / Web {activeEwallet.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           )}
