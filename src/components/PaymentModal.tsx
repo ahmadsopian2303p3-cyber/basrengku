@@ -384,9 +384,9 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                         } flex items-center justify-between font-bold text-sm cursor-pointer transition-all text-left`}
                     >
                       <span>{ew.name}</span>
-                      <span className="text-xs underline">
-                        {isSelected ? 'Dipilih' : 'Buka App'}
-                      </span>
+                      {isSelected && (
+                        <span className="text-xs font-semibold">Dipilih</span>
+                      )}
                     </button>
                   );
                 })}
