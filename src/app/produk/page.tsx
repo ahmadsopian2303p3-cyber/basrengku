@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { Product } from '@/lib/types';
-import { Search, Flame, ShoppingBag, Plus, Minus, Filter, Sparkles } from 'lucide-react';
+import { Search, Flame, ShoppingCart, Plus, Minus, Filter, Sparkles } from 'lucide-react';
 
 export default function ProdukPage() {
+  const router = useRouter();
   const products = useStore((state) => state.products);
   const addToCart = useStore((state) => state.addToCart);
 
@@ -35,6 +37,13 @@ export default function ProdukPage() {
     addToCart(product, qty);
     // Reset quantity back to 1
     setQuantities((prev) => ({ ...prev, [product.id]: 1 }));
+  };
+
+  const handleBuyNow = (product: Product) => {
+    const qty = getQuantity(product.id);
+    addToCart(product, qty);
+    setQuantities((prev) => ({ ...prev, [product.id]: 1 }));
+    router.push('/checkout');
   };
 
   const formatRupiah = (num: number) => {
@@ -255,14 +264,26 @@ export default function ProdukPage() {
                     </div>
                   </div>
 
-                  {/* Add to cart CTA */}
-                  <button
-                    onClick={() => handleAddToCartWithQty(product)}
-                    className="w-full py-3 rounded-2xl red-gradient-bg hover:bg-red-700 text-white font-extrabold text-xs shadow-md shadow-red-500/20 flex items-center justify-center gap-2 active:scale-95 transition-all"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-amber-300" />
-                    <span>+ Masukkan ke Keranjang ({currentQty})</span>
-                  </button>
+                  {/* Action Buttons: Troli + Beli */}
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCartWithQty(product)}
+                      className="p-3 rounded-2xl border-2 border-red-600 bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center shadow-xs active:scale-95 transition-all cursor-pointer"
+                      title={`Masukkan ${currentQty} ke Keranjang`}
+                      aria-label={`Masukkan ${product.name} ke Keranjang`}
+                    >
+                      <ShoppingCart className="w-5 h-5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleBuyNow(product)}
+                      className="flex-1 py-3 px-4 rounded-2xl red-gradient-bg hover:bg-red-700 text-white font-extrabold text-xs shadow-md shadow-red-500/20 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
+                    >
+                      <span>Beli ({currentQty})</span>
+                    </button>
+                  </div>
                 </div>
 
               </div>
