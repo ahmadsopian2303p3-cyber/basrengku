@@ -1,23 +1,22 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useStore } from '@/lib/store';
-import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, Tag, Flame, Sparkles, AlertCircle } from 'lucide-react';
+import { calculateVoucherDiscount } from '@/lib/data';
+import VoucherBox from '@/components/VoucherBox';
+import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, Flame, Sparkles, AlertCircle } from 'lucide-react';
 
 export default function KeranjangPage() {
   const cart = useStore((state) => state.cart);
+  const appliedCoupon = useStore((state) => state.appliedCoupon);
   const removeFromCart = useStore((state) => state.removeFromCart);
   const updateQuantity = useStore((state) => state.updateQuantity);
   const clearCart = useStore((state) => state.clearCart);
   const getCartSubtotal = useStore((state) => state.getCartSubtotal);
-  const showToast = useStore((state) => state.showToast);
-
-  const [couponCode, setCouponCode] = useState('');
-  const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
 
   const subtotal = getCartSubtotal();
+  const appliedDiscount = calculateVoucherDiscount(appliedCoupon, subtotal, 0);
   const totalAmount = Math.max(0, subtotal - appliedDiscount);
 
   const formatRupiah = (num: number) => {
@@ -26,20 +25,6 @@ export default function KeranjangPage() {
       currency: 'IDR',
       maximumFractionDigits: 0,
     }).format(num);
-  };
-
-  const handleApplyCoupon = () => {
-    const code = couponCode.trim().toUpperCase();
-    if (code === 'BARENGKU10') {
-      const disc = Math.round(subtotal * 0.1);
-      setAppliedDiscount(disc);
-      showToast('🎉 Kupon Diskon 10% Berhasil Dipasang!');
-    } else if (code === 'SUPERPEDAS') {
-      setAppliedDiscount(5000);
-      showToast('🎉 Potongan Rp 5.000 Berhasil Dipasang!');
-    } else {
-      showToast('Kode kupon tidak valid. Gunakan: BARENGKU10');
-    }
   };
 
   if (cart.length === 0) {
@@ -160,27 +145,7 @@ export default function KeranjangPage() {
           ))}
 
           {/* Coupon Code Section */}
-          <div className="bg-white p-5 rounded-3xl border border-red-100 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-gray-600 font-medium">
-              <Tag className="w-4 h-4 text-red-500" />
-              <span>Gunakan kode kupon promo: <strong className="text-red-600">BARENGKU10</strong></span>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <input
-                type="text"
-                placeholder="Masukkan Kupon..."
-                value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value)}
-                className="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-red-500 uppercase font-mono"
-              />
-              <button
-                onClick={handleApplyCoupon}
-                className="px-4 py-2 bg-gray-900 text-white rounded-xl text-xs font-bold hover:bg-red-600 transition-colors shadow"
-              >
-                Pasang
-              </button>
-            </div>
-          </div>
+          <VoucherBox />
         </div>
 
         {/* Right Column: Order Subtotal Summary */}
@@ -198,9 +163,18 @@ export default function KeranjangPage() {
             {appliedDiscount > 0 && (
               <div className="flex items-center justify-between text-emerald-600 font-bold bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
                 <span className="flex items-center gap-1">
-                  <Sparkles className="w-4 h-4" /> Diskon Kupon
+                  <Sparkles className="w-4 h-4" /> Diskon Voucher ({appliedCoupon})
                 </span>
                 <span>-{formatRupiah(appliedDiscount)}</span>
+              </div>
+            )}
+
+            {appliedCoupon === 'GRATISONGKIR' && (
+              <div className="flex items-center justify-between text-emerald-600 font-bold bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs">
+                <span className="flex items-center gap-1">
+                  <Sparkles className="w-4 h-4" /> Voucher {appliedCoupon}
+                </span>
+                <span>Gratis Ongkir Rp 10.000</span>
               </div>
             )}
 

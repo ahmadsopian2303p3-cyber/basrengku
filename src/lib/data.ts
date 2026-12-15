@@ -159,12 +159,70 @@ export const INITIAL_ORDERS: Order[] = [
 ];
 
 export const MOCK_COURIERS: CourierOption[] = [
-  { id: 'c1', courier: 'JNE', service: 'REG (Regular)', etd: '1-2 Hari', cost: 12000 },
-  { id: 'c2', courier: 'JNE', service: 'YES (Yakin Besok Sampai)', etd: '1 Hari', cost: 20000 },
-  { id: 'c3', courier: 'J&T Express', service: 'EZ (Express)', etd: '1-2 Hari', cost: 13000 },
-  { id: 'c4', courier: 'POS Indonesia', service: 'Kilat Khusus', etd: '2-3 Hari', cost: 11000 },
-  { id: 'c5', courier: 'TIKI', service: 'REG', etd: '1-2 Hari', cost: 12500 }
+  { id: 'c1', courier: 'JNE', service: 'REG (Regular)', etd: '1-2 Hari', cost: 10000 },
+  { id: 'c2', courier: 'JNE', service: 'YES (Yakin Besok Sampai)', etd: '1 Hari', cost: 10000 },
+  { id: 'c3', courier: 'J&T Express', service: 'EZ (Express)', etd: '1-2 Hari', cost: 10000 },
+  { id: 'c4', courier: 'POS Indonesia', service: 'Kilat Khusus', etd: '2-3 Hari', cost: 10000 },
+  { id: 'c5', courier: 'TIKI', service: 'REG', etd: '1-2 Hari', cost: 10000 }
 ];
+
+export interface VoucherOption {
+  code: string;
+  label: string;
+  description: string;
+  type: 'percent' | 'fixed' | 'shipping';
+  value: number;
+}
+
+export const VOUCHERS: VoucherOption[] = [
+  {
+    code: 'BARENGKU10',
+    label: 'Diskon 10%',
+    description: 'Potongan 10% dari total belanja produk',
+    type: 'percent',
+    value: 10,
+  },
+  {
+    code: 'SUPERPEDAS',
+    label: 'Potongan Rp 5.000',
+    description: 'Potongan langsung Rp 5.000 untuk semua pesanan',
+    type: 'fixed',
+    value: 5000,
+  },
+  {
+    code: 'GRATISONGKIR',
+    label: 'Gratis Ongkir',
+    description: 'Potongan ongkos kirim Rp 10.000 untuk semua kurir',
+    type: 'shipping',
+    value: 10000,
+  },
+];
+
+export function findVoucher(code: string): VoucherOption | undefined {
+  const clean = code.trim().toUpperCase();
+  return VOUCHERS.find((v) => v.code === clean);
+}
+
+export function calculateVoucherDiscount(
+  code: string | null,
+  subtotal: number,
+  shippingFee = 0
+): number {
+  if (!code) return 0;
+  const voucher = findVoucher(code);
+  if (!voucher) return 0;
+
+  if (voucher.type === 'percent') {
+    return Math.round((subtotal * voucher.value) / 100);
+  }
+  if (voucher.type === 'fixed') {
+    return Math.min(voucher.value, subtotal);
+  }
+  if (voucher.type === 'shipping') {
+    return Math.min(voucher.value, shippingFee);
+  }
+  return 0;
+}
 
 export const STORE_INFO = {
   name: 'Barengku - Basreng Super Pedas Gurih',

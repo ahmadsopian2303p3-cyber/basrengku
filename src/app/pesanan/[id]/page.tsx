@@ -179,6 +179,12 @@ export default function PesananPage({ params }: { params: Promise<{ id: string }
             <span>Ongkos Kirim ({order.courier})</span>
             <span className="font-bold">{formatRupiah(order.shippingFee)}</span>
           </div>
+          {order.discount > 0 && (
+            <div className="flex justify-between text-emerald-600 font-bold">
+              <span>Diskon Voucher</span>
+              <span>-{formatRupiah(order.discount)}</span>
+            </div>
+          )}
           <div className="flex justify-between text-base font-extrabold text-red-600 pt-2 border-t border-red-200">
             <span>Total Pembayaran</span>
             <span>{formatRupiah(order.totalAmount)}</span>

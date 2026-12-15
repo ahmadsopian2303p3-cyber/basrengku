@@ -1,17 +1,20 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Product, CartItem, Order, OrderStatus } from './types';
-import { INITIAL_PRODUCTS, INITIAL_ORDERS } from './data';
+import { INITIAL_PRODUCTS, INITIAL_ORDERS, findVoucher } from './data';
 
 interface StoreState {
   // Cart state
   cart: CartItem[];
+  appliedCoupon: string | null;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   getCartSubtotal: () => number;
   getCartCount: () => number;
+  applyCoupon: (code: string) => boolean;
+  removeCoupon: () => void;
 
   // Products state (Admin & Catalog sync)
   products: Product[];
@@ -41,6 +44,7 @@ export const useStore = create<StoreState>()(
     (set, get) => ({
       // Cart implementation
       cart: [],
+      appliedCoupon: null,
       addToCart: (product, quantity = 1) => {
         const currentCart = get().cart;
         const existingIndex = currentCart.findIndex((item) => item.product.id === product.id);
@@ -69,12 +73,26 @@ export const useStore = create<StoreState>()(
           ),
         });
       },
-      clearCart: () => set({ cart: [] }),
+      clearCart: () => set({ cart: [], appliedCoupon: null }),
       getCartSubtotal: () => {
         return get().cart.reduce((total, item) => total + item.product.price * item.quantity, 0);
       },
       getCartCount: () => {
         return get().cart.reduce((total, item) => total + item.quantity, 0);
+      },
+      applyCoupon: (code) => {
+        const voucher = findVoucher(code);
+        if (!voucher) {
+          get().showToast('Kode voucher tidak valid. Gunakan: BARENGKU10, SUPERPEDAS, atau GRATISONGKIR');
+          return false;
+        }
+        set({ appliedCoupon: voucher.code });
+        get().showToast(`🎉 Voucher ${voucher.code} (${voucher.label}) berhasil dipasang!`);
+        return true;
+      },
+      removeCoupon: () => {
+        set({ appliedCoupon: null });
+        get().showToast('Voucher berhasil dilepas.');
       },
 
       // Products implementation
@@ -170,6 +188,7 @@ export const useStore = create<StoreState>()(
       name: 'barengku-storage-v1',
       partialize: (state) => ({
         cart: state.cart,
+        appliedCoupon: state.appliedCoupon,
         products: state.products,
         orders: state.orders,
       }),

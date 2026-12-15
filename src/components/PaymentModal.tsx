@@ -16,39 +16,39 @@ const EWALLET_OPTIONS: {
   merchantCode: string;
   instruction: string;
 }[] = [
-  {
-    name: 'GoPay',
-    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    activeRing: 'ring-2 ring-emerald-600 border-emerald-600',
-    url: 'https://gopay.co.id/',
-    merchantCode: '70001',
-    instruction: 'Buka aplikasi Gojek / GoPay, pilih Bayar atau cek notifikasi tagihan yang masuk.',
-  },
-  {
-    name: 'OVO',
-    color: 'bg-purple-50 text-purple-700 border-purple-200',
-    activeRing: 'ring-2 ring-purple-600 border-purple-600',
-    url: 'https://www.ovo.id/',
-    merchantCode: '39358',
-    instruction: 'Buka aplikasi OVO, periksa notifikasi pembayaran di pojok kanan atas, lalu tekan Bayar.',
-  },
-  {
-    name: 'ShopeePay',
-    color: 'bg-orange-50 text-orange-700 border-orange-200',
-    activeRing: 'ring-2 ring-orange-600 border-orange-600',
-    url: 'https://shopeepay.co.id/',
-    merchantCode: '12208',
-    instruction: 'Buka aplikasi Shopee / ShopeePay, lalu konfirmasi tagihan dan masukkan PIN Anda.',
-  },
-  {
-    name: 'Dana',
-    color: 'bg-blue-50 text-blue-700 border-blue-200',
-    activeRing: 'ring-2 ring-blue-600 border-blue-600',
-    url: 'https://www.dana.id/',
-    merchantCode: '8528',
-    instruction: 'Buka aplikasi DANA, pilih menu Bayar / Top Up Kode Virtual, lalu selesaikan transaksi.',
-  },
-];
+    {
+      name: 'GoPay',
+      color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      activeRing: 'ring-2 ring-emerald-600 border-emerald-600',
+      url: 'https://gopay.co.id/',
+      merchantCode: '70001',
+      instruction: 'Buka aplikasi Gojek / GoPay, pilih Bayar atau cek notifikasi tagihan yang masuk.',
+    },
+    {
+      name: 'OVO',
+      color: 'bg-purple-50 text-purple-700 border-purple-200',
+      activeRing: 'ring-2 ring-purple-600 border-purple-600',
+      url: 'https://www.ovo.id/',
+      merchantCode: '39358',
+      instruction: 'Buka aplikasi OVO, periksa notifikasi pembayaran di pojok kanan atas, lalu tekan Bayar.',
+    },
+    {
+      name: 'ShopeePay',
+      color: 'bg-orange-50 text-orange-700 border-orange-200',
+      activeRing: 'ring-2 ring-orange-600 border-orange-600',
+      url: 'https://shopeepay.co.id/',
+      merchantCode: '12208',
+      instruction: 'Buka aplikasi Shopee / ShopeePay, lalu konfirmasi tagihan dan masukkan PIN Anda.',
+    },
+    {
+      name: 'Dana',
+      color: 'bg-blue-50 text-blue-700 border-blue-200',
+      activeRing: 'ring-2 ring-blue-600 border-blue-600',
+      url: 'https://www.dana.id/',
+      merchantCode: '8528',
+      instruction: 'Buka aplikasi DANA, pilih menu Bayar / Top Up Kode Virtual, lalu selesaikan transaksi.',
+    },
+  ];
 
 function buildQrisMatrix(seed: string): boolean[][] {
   const size = 21;
@@ -183,7 +183,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/80 backdrop-blur-md animate-fade-in">
       <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-red-500/20">
-        
+
         {/* Header Midtrans / Xendit simulated bar */}
         <div className="red-gradient-bg px-6 py-4 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -222,33 +222,30 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
         <div className="flex border-b border-gray-100 bg-gray-50">
           <button
             onClick={() => setActiveTab('qris')}
-            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${
-              activeTab === 'qris'
+            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'qris'
                 ? 'border-red-600 text-red-600 bg-white'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
+              }`}
           >
             <QrCode className="w-4 h-4" />
             <span>QRIS Instant</span>
           </button>
           <button
             onClick={() => setActiveTab('va')}
-            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${
-              activeTab === 'va'
+            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'va'
                 ? 'border-red-600 text-red-600 bg-white'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
+              }`}
           >
             <CreditCard className="w-4 h-4" />
             <span>Virtual Account</span>
           </button>
           <button
             onClick={() => setActiveTab('ewallet')}
-            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${
-              activeTab === 'ewallet'
+            className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'ewallet'
                 ? 'border-red-600 text-red-600 bg-white'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
+              }`}
           >
             <Wallet className="w-4 h-4" />
             <span>E-Wallet</span>
@@ -331,11 +328,10 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                   <button
                     key={bank}
                     onClick={() => setSelectedBank(bank)}
-                    className={`py-2 px-1 rounded-xl text-xs font-bold border transition-all ${
-                      selectedBank === bank
+                    className={`py-2 px-1 rounded-xl text-xs font-bold border transition-all ${selectedBank === bank
                         ? 'border-red-600 bg-red-50 text-red-600'
                         : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
-                    }`}
+                      }`}
                   >
                     {bank}
                   </button>
@@ -384,9 +380,8 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                         setCopiedEwallet(false);
                         showToast(`Metode ${ew.name} dipilih. Silakan buka aplikasi ${ew.name}.`);
                       }}
-                      className={`p-3 rounded-2xl border ${ew.color} ${
-                        isSelected ? ew.activeRing : 'hover:scale-[1.02]'
-                      } flex items-center justify-between font-bold text-sm cursor-pointer transition-all text-left`}
+                      className={`p-3 rounded-2xl border ${ew.color} ${isSelected ? ew.activeRing : 'hover:scale-[1.02]'
+                        } flex items-center justify-between font-bold text-sm cursor-pointer transition-all text-left`}
                     >
                       <span>{ew.name}</span>
                       <span className="text-xs underline">
@@ -469,7 +464,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
               ) : (
                 <>
                   <Sparkles className="w-5 h-5 text-amber-300 animate-spin" />
-                  <span>Simulasikan Pembayaran Berhasil (Webhook)</span>
+                  <span>Bayar</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </>
               )}

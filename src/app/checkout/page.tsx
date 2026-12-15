@@ -3,14 +3,16 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
-import { MOCK_COURIERS } from '@/lib/data';
+import { MOCK_COURIERS, calculateVoucherDiscount } from '@/lib/data';
 import { Order, CourierOption } from '@/lib/types';
 import PaymentModal from '@/components/PaymentModal';
-import { CreditCard, Truck, User, Phone, MapPin, Mail, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import VoucherBox from '@/components/VoucherBox';
+import { CreditCard, Truck, User, Phone, MapPin, Mail, ShieldCheck, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 
 export default function CheckoutPage() {
   const router = useRouter();
   const cart = useStore((state) => state.cart);
+  const appliedCoupon = useStore((state) => state.appliedCoupon);
   const getCartSubtotal = useStore((state) => state.getCartSubtotal);
   const addOrder = useStore((state) => state.addOrder);
   const showToast = useStore((state) => state.showToast);
@@ -33,7 +35,8 @@ export default function CheckoutPage() {
 
   const subtotal = getCartSubtotal();
   const shippingFee = selectedCourier.cost;
-  const totalAmount = subtotal + shippingFee;
+  const discount = calculateVoucherDiscount(appliedCoupon, subtotal, shippingFee);
+  const totalAmount = Math.max(0, subtotal + shippingFee - discount);
 
   const formatRupiah = (num: number) => {
     return new Intl.NumberFormat('id-ID', {
@@ -70,7 +73,7 @@ export default function CheckoutPage() {
       shippingFee,
       items: cart,
       subtotal,
-      discount: 0,
+      discount,
       totalAmount,
       status: 'Diproses',
       paymentMethod,
@@ -218,7 +221,7 @@ export default function CheckoutPage() {
                 <span>Pilih Kurir Pengiriman (RajaOngkir)</span>
               </div>
               <span className="text-[10px] bg-red-100 text-red-700 font-bold px-2.5 py-0.5 rounded-full">
-                Cek Tarif Otomatis
+                Flat Rp 10.000
               </span>
             </h2>
 
@@ -253,6 +256,9 @@ export default function CheckoutPage() {
               ))}
             </div>
           </div>
+
+          {/* Voucher / Promo */}
+          <VoucherBox shippingFee={shippingFee} />
 
           {/* Card 4: Metode Pembayaran Gateway */}
           <div className="bg-white p-6 rounded-3xl border border-red-100 shadow-sm space-y-4">
@@ -314,6 +320,15 @@ export default function CheckoutPage() {
               <span>Ongkos Kirim ({selectedCourier.courier})</span>
               <span className="font-bold text-gray-900">{formatRupiah(shippingFee)}</span>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between text-emerald-600 font-bold">
+                <span className="flex items-center gap-1">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Voucher ({appliedCoupon})</span>
+                </span>
+                <span>-{formatRupiah(discount)}</span>
+              </div>
+            )}
           </div>
 
           <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
