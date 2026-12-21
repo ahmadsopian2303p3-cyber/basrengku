@@ -11,7 +11,7 @@ export default function TentangPage() {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-xs font-extrabold uppercase border border-red-200">
           <Sparkles className="w-4 h-4 text-red-600" />
-          <span>Mengenal Barengku Lebih Dekat</span>
+          <span>Mengenal Basrengku Lebih Dekat</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">
           Cerita Dibalik Basreng Pedas No. 1 di Metro, Lampung
@@ -28,7 +28,7 @@ export default function TentangPage() {
             Visi & Misi Kami
           </h2>
           <p className="text-sm text-gray-600 leading-relaxed">
-            Barengku lahir dari dapur rumahan di Kota Metro pada tahun 2022. Berawal dari keprihatinan kami terhadap banyaknya produk basreng di pasaran yang memiliki tekstur sangat keras, berbau amis, dan memakai bumbu sintetis.
+            Basrengku lahir dari dapur rumahan di Kota Metro pada tahun 2022. Berawal dari keprihatinan kami terhadap banyaknya produk basreng di pasaran yang memiliki tekstur sangat keras, berbau amis, dan memakai bumbu sintetis.
           </p>
           <p className="text-sm text-gray-600 leading-relaxed">
             Oleh karena itu, kami memelopori pengolahan <strong className="text-red-600">Bakso Ikan Segar Berkualitas Premium</strong> yang diiris tipis seragam, digoreng dengan tingkat kekeringan presisi agar tidak keras saat dikunyah, lalu dibalur bumbu pedas manis daun jeruk alami.
@@ -113,7 +113,7 @@ export default function TentangPage() {
               <span>Titik Lokasi Toko Fisik</span>
             </div>
             <h2 className="text-2xl font-extrabold text-gray-900 tracking-tight mt-1">
-              Google Maps Outlet Barengku Metro
+              Google Maps Outlet Basrengku Metro
             </h2>
           </div>
           <a
@@ -136,7 +136,7 @@ export default function TentangPage() {
             allowFullScreen={false}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Lokasi Barengku Metro Lampung"
+            title="Lokasi Basrengku Metro Lampung"
             className="w-full h-full"
           ></iframe>
         </div>

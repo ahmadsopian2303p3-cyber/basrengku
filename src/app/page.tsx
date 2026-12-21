@@ -22,7 +22,7 @@ export default function Home() {
 
   return (
     <div className="space-y-20 pb-16">
-      
+
       {/* HERO SECTION */}
       <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
         {/* Decorative background glows */}
@@ -31,7 +31,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Badge Top */}
@@ -99,13 +99,13 @@ export default function Home() {
                 <div className="w-full h-full rounded-2xl overflow-hidden relative">
                   <Image
                     src="/images/basreng_pedas_jeruk.jpg"
-                    alt="Basreng Pedas Daun Jeruk Barengku"
+                    alt="Basreng Pedas Daun Jeruk Basrengku"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent"></div>
-                  
+
                   {/* Floating Highlight Card */}
                   <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-red-100 flex items-center justify-between">
                     <div>
@@ -176,7 +176,7 @@ export default function Home() {
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  
+
                   {/* Category & Spice level badge */}
                   <div className="absolute top-3 left-3 flex flex-col gap-1">
                     <span className="px-2.5 py-1 rounded-full bg-red-600 text-white font-extrabold text-[10px] shadow">
@@ -229,7 +229,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-widest bg-white/20 text-white px-3.5 py-1 rounded-full border border-white/30">
-              Kenapa Harus Barengku?
+              Kenapa Harus Basrengku?
             </span>
             <h2 className="text-3xl font-extrabold tracking-tight mt-3">
               Kualitas Bahan Super Premium
@@ -279,16 +279,16 @@ export default function Home() {
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200">
               <HeartHandshake className="w-4 h-4" />
-              <span>Sejarah Singkat Barengku</span>
+              <span>Sejarah Singkat Basrengku</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
               Dari Dapur Rumah Hingga Jadi Camilan Favorit di Lampung
             </h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Berdiri sejak tahun 2022 di Kota Metro, Lampung, Barengku diawali dari kecintaan pendiri pada camilan tradisional basreng. Melihat banyaknya basreng beredar yang terlalu keras atau amis, kami tergerak meracik formulasi bakso ikan segar dengan paduan bumbu merah kaffir lime leaves.
+              Berdiri sejak tahun 2022 di Kota Metro, Lampung, Basrengku diawali dari kecintaan pendiri pada camilan tradisional basreng. Melihat banyaknya basreng beredar yang terlalu keras atau amis, kami tergerak meracik formulasi bakso ikan segar dengan paduan bumbu merah kaffir lime leaves.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Kini Barengku telah melayani puluhan ribu transaksi secara online maupun offline di outlet resmi Metro.
+              Kini Basrengku telah melayani puluhan ribu transaksi secara online maupun offline di outlet resmi Metro.
             </p>
             <div className="pt-2">
               <Link

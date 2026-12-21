@@ -83,7 +83,7 @@ export const useStore = create<StoreState>()(
       applyCoupon: (code) => {
         const voucher = findVoucher(code);
         if (!voucher) {
-          get().showToast('Kode voucher tidak valid. Gunakan: BARENGKU10, SUPERPEDAS, atau GRATISONGKIR');
+          get().showToast('Kode voucher tidak valid. Gunakan: BASRENGKU10, SUPERPEDAS, atau GRATISONGKIR');
           return false;
         }
         set({ appliedCoupon: voucher.code });
@@ -155,12 +155,12 @@ export const useStore = create<StoreState>()(
         const cleanEmail = email.trim().toLowerCase();
         // Strict secret admin credentials
         const isValidAdmin = 
-          (cleanEmail === 'ahmadsopian@barengku.com' || cleanEmail === 'ahmadsopian') && 
+          (cleanEmail === 'ahmadsopian@basrengku.com' || cleanEmail === 'ahmadsopian') && 
           pass === 'AdminBasreng2026!';
 
         if (isValidAdmin) {
           set({ isAdminLoggedIn: true });
-          get().showToast('Selamat datang Admin Utama Barengku!');
+          get().showToast('Selamat datang Admin Utama Basrengku!');
           return true;
         }
         
@@ -185,7 +185,7 @@ export const useStore = create<StoreState>()(
       clearToast: () => set({ toastMessage: null }),
     }),
     {
-      name: 'barengku-storage-v1',
+      name: 'basrengku-storage-v1',
       partialize: (state) => ({
         cart: state.cart,
         appliedCoupon: state.appliedCoupon,

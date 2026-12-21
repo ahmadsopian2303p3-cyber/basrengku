@@ -39,7 +39,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-2xl tracking-tight text-gray-900 flex items-center gap-1">
-                Bareng<span className="text-red-600">ku</span>
+                Basreng<span className="text-red-600">ku</span>
                 <span className="w-2 h-2 rounded-full bg-amber-400"></span>
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-red-600 -mt-1">

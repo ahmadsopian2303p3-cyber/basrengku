@@ -223,8 +223,8 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
           <button
             onClick={() => setActiveTab('qris')}
             className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'qris'
-                ? 'border-red-600 text-red-600 bg-white'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
+              ? 'border-red-600 text-red-600 bg-white'
+              : 'border-transparent text-gray-500 hover:text-gray-800'
               }`}
           >
             <QrCode className="w-4 h-4" />
@@ -233,8 +233,8 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
           <button
             onClick={() => setActiveTab('va')}
             className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'va'
-                ? 'border-red-600 text-red-600 bg-white'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
+              ? 'border-red-600 text-red-600 bg-white'
+              : 'border-transparent text-gray-500 hover:text-gray-800'
               }`}
           >
             <CreditCard className="w-4 h-4" />
@@ -243,8 +243,8 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
           <button
             onClick={() => setActiveTab('ewallet')}
             className={`flex-1 py-3 px-2 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition-all ${activeTab === 'ewallet'
-                ? 'border-red-600 text-red-600 bg-white'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
+              ? 'border-red-600 text-red-600 bg-white'
+              : 'border-transparent text-gray-500 hover:text-gray-800'
               }`}
           >
             <Wallet className="w-4 h-4" />
@@ -275,7 +275,7 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                 {/* Merchant Identity */}
                 <div className="mb-2.5">
                   <p className="text-[11px] font-extrabold tracking-wide text-black uppercase leading-tight">
-                    BARENGKU OFFICIAL
+                    BASRENGKU OFFICIAL
                   </p>
                   <p className="text-[10px] font-mono text-gray-700">
                     NMID: ID102948201938
@@ -329,8 +329,8 @@ export default function PaymentModal({ order, onClose }: PaymentModalProps) {
                     key={bank}
                     onClick={() => setSelectedBank(bank)}
                     className={`py-2 px-1 rounded-xl text-xs font-bold border transition-all ${selectedBank === bank
-                        ? 'border-red-600 bg-red-50 text-red-600'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
+                      ? 'border-red-600 bg-red-50 text-red-600'
+                      : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
                       }`}
                   >
                     {bank}

@@ -176,7 +176,7 @@ export interface VoucherOption {
 
 export const VOUCHERS: VoucherOption[] = [
   {
-    code: 'BARENGKU10',
+    code: 'BASRENGKU10',
     label: 'Diskon 10%',
     description: 'Potongan 10% dari total belanja produk',
     type: 'percent',
@@ -225,17 +225,17 @@ export function calculateVoucherDiscount(
 }
 
 export const STORE_INFO = {
-  name: 'Barengku - Basreng Super Pedas Gurih',
+  name: 'Basrengku - Basreng Super Pedas Gurih',
   tagline: 'Sensasi Basreng Renyah Bumbu Merah Merona yang Bikin Nagih!',
   address: 'Jl. Yos Sudarso No. 88, Ganjar Asri, Kec. Metro Barat, Kota Metro, Lampung 34125',
   phone: '+62 822-8945-1234',
   whatsapp: '6282289451234',
-  email: 'halo@barengku.com',
+  email: 'halo@basrengku.com',
   openHours: 'Senin - Minggu (08:00 - 21:00 WIB)',
   googleMapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.9161726053336!2d105.305607!3d-5.114751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e40bd83b4b5767b%3A0x2d3a9561b6b553e!2sMetro%2C%20Metro%20City%2C%20Lampung!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid',
   socials: {
-    instagram: '@barengku.official',
-    tiktok: '@barengku.id',
-    shopee: 'shopee.co.id/barengku_store',
+    instagram: '@basrengku.official',
+    tiktok: '@basrengku.id',
+    shopee: 'shopee.co.id/basrengku_store',
   }
 };

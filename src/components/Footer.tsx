@@ -21,7 +21,7 @@ export default function Footer() {
                 <Flame className="w-5 h-5 text-amber-300" />
               </div>
               <span className="font-extrabold text-2xl tracking-tight text-white">
-                Bareng<span className="text-red-500">ku</span>
+                Basreng<span className="text-red-500">ku</span>
               </span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed">
@@ -117,7 +117,7 @@ export default function Footer() {
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
           <p className="flex items-center gap-1">
-            © 2026 Barengku. Made with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> in Metro, Lampung.
+            © 2026 Basrengku. Made with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> in Metro, Lampung.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/produk" className="hover:text-gray-300">Produk Best Seller</Link>
